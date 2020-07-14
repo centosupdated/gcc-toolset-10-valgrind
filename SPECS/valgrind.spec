@@ -6,7 +6,7 @@
 Summary: Tool for finding memory management bugs in programs
 Name: %{?scl_prefix}valgrind
 Version: 3.16.0
-Release: 2%{?dist}
+Release: 3%{?dist}
 Epoch: 1
 License: GPLv2+
 URL: http://www.valgrind.org/
@@ -95,6 +95,12 @@ Patch5: valgrind-3.16.0-some-stack-protector.patch
 
 # Add some -Wl,z,now.
 Patch6: valgrind-3.16.0-some-Wl-z-now.patch
+
+# KDE#422677 PPC sync instruction L field should only be 2 bits in ISA 3.0
+Patch7: valgrind-3.16.0-ppc-L-field.patch
+
+# KDE#422715 x86: vex: the `impossible' happened: expr_is_guardable
+Patch8: valgrind-3.16.0-387-float.patch
 
 BuildRequires: glibc-devel
 
@@ -226,6 +232,9 @@ Valgrind User Manual for details.
 %patch5 -p1
 %patch6 -p1
 %endif
+
+%patch7 -p1
+%patch8 -p1
 
 %build
 
@@ -446,6 +455,10 @@ fi
 %endif
 
 %changelog
+* Wed Jun 24 2020 Mark Wielaard <mjw@redhat.com> - 3.16.0-3
+- Add valgrind-3.16.0-ppc-L-field.patch
+- Add valgrind-3.16.0-387-float.patch
+
 * Thu May 28 2020 Mark Wielaard <mjw@redhat.com> - 3.16.0-2
 - Apply stack-protector and -Wl,z,now patches.
 
