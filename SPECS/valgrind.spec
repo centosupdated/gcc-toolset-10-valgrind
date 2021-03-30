@@ -6,7 +6,7 @@
 Summary: Tool for finding memory management bugs in programs
 Name: %{?scl_prefix}valgrind
 Version: 3.16.0
-Release: 3%{?dist}
+Release: 4%{?dist}
 Epoch: 1
 License: GPLv2+
 URL: http://www.valgrind.org/
@@ -101,6 +101,18 @@ Patch7: valgrind-3.16.0-ppc-L-field.patch
 
 # KDE#422715 x86: vex: the `impossible' happened: expr_is_guardable
 Patch8: valgrind-3.16.0-387-float.patch
+
+# KDE#422174  unhandled instruction bytes: 0x48 0xE9 (REX prefix JMP instr)
+Patch9: valgrind-3.16.1-REX-prefix-JMP.patch
+
+# KDE#422623  epoll_ctl warns for uninit padding on non-amd64 64bit arches
+Patch10: valgrind-3.16.1-epoll.patch
+
+# KDE#369029  handle linux syscalls sched_getattr and sched_setattr
+Patch11: valgrind-3.16.1-sched_getsetattr.patch
+
+# KDE#415293  Incorrect call-graph tracking due to new _dl_runtime_resolve*
+Patch12: valgrind-3.16.1-dl_runtime_resolve.patch
 
 BuildRequires: glibc-devel
 
@@ -235,6 +247,10 @@ Valgrind User Manual for details.
 
 %patch7 -p1
 %patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
 
 %build
 
@@ -455,6 +471,12 @@ fi
 %endif
 
 %changelog
+* Wed Oct 21 2020 Mark Wielaard <mjw@redhat.com> - 3.16.0-4
+- Add valgrind-3.16.1-REX-prefix-JMP.patch
+- Add valgrind-3.16.1-epoll.patch
+- Add valgrind-3.16.1-sched_getsetattr.patch
+- Add valgrind-3.16.1-dl_runtime_resolve.patch
+
 * Wed Jun 24 2020 Mark Wielaard <mjw@redhat.com> - 3.16.0-3
 - Add valgrind-3.16.0-ppc-L-field.patch
 - Add valgrind-3.16.0-387-float.patch
