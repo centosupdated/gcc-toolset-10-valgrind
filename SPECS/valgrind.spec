@@ -6,7 +6,7 @@
 Summary: Tool for finding memory management bugs in programs
 Name: %{?scl_prefix}valgrind
 Version: 3.16.0
-Release: 4%{?dist}
+Release: 6%{?dist}
 Epoch: 1
 License: GPLv2+
 URL: http://www.valgrind.org/
@@ -65,6 +65,12 @@ URL: http://www.valgrind.org/
   %if 0%{?rhel}
     %global run_full_regtest (%rhel >= 7)
   %endif
+%endif
+
+# Remove any pkgconfig provides for SCL devel packages.
+# These should only be provided by the base packages.
+%if %{is_scl}
+%define __provides_exclude_from ^%{_libdir}/pkgconfig/.*.pc$
 %endif
 
 # Generating minisymtabs doesn't really work for the staticly linked
@@ -471,6 +477,12 @@ fi
 %endif
 
 %changelog
+* Thu Jul 29 2021 Mark Wielaard <mjw@redhat.com> - 3.16.0-6
+- Use __provides_exclude_from instead of filter_from_provides
+
+* Thu Jun 29 2021 Mark Wielaard <mjw@redhat.com> - 3.16.0-5
+- Filter out pkgconfig provides
+
 * Wed Oct 21 2020 Mark Wielaard <mjw@redhat.com> - 3.16.0-4
 - Add valgrind-3.16.1-REX-prefix-JMP.patch
 - Add valgrind-3.16.1-epoll.patch
